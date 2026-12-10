@@ -37,6 +37,20 @@
     "**/micromatch": "4.0.8",
     "**/lerna/semver": "7.7.3",
     "**/lerna/js-yaml": "4.3.2",
-    "**/nx/axios": "1.21.1"
+    "**/nx/axios": "1.21.1",
+    "**/nx/brace-expansion": "5.0.13",
+    "**/@npmcli/map-workspaces/glob": "14.0.7",
+    "**/@npmcli/package-json/glob": "14.0.7",
+    "**/cacache/glob": "14.0.7",
+    "**/@npmcli/arborist/minimatch": "11.0.10",
+    "**/@npmcli/map-workspaces/minimatch": "11.0.10",
+    "**/@nx/devkit/minimatch": "11.0.10",
+    "**/@tufjs/models/minimatch": "11.0.10",
+    "**/ignore-walk/minimatch": "11.0.10",
+    "**/nx/minimatch": "11.0.10",
+    "**/nx/smol-toml": "1.9.0",
+    "**/jsdom/http-proxy-agent": "5.0.0",
+    "**/node-notifier/uuid": "11.1.1",
+    "**/lerna/tar": "7.5.24"
   }
 }
