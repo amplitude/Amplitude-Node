@@ -1,0 +1,9 @@
+{
+  "name": "glob",
+  "version": "7.1.6+local",
+  "private": true,
+  "description": "Compatibility layer for tools that require the glob 7 API on Node 14 and 16.",
+  "dependencies": {
+    "fast-glob": "3.3.3"
+  }
+}

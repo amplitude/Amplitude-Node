@@ -36,7 +36,7 @@ jobs:
       - name: Lint (ESLint + Prettier)
         run: yarn lint
 
-      # Lerna/Nx require modern Node; execute Jest directly to retain SDK runtime coverage.
+      # Run Jest directly so the SDK tests can use older versions of Node.js.
       - name: Setup Node.js ${{ matrix.node-version }} for SDK tests
         uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
         with:
@@ -45,6 +45,7 @@ jobs:
       - name: Run Unit Tests
         shell: bash
         run: |
+          node tools/legacy-glob/test.js
           for package in identify identity node utils; do
             (cd "packages/$package" && node ../../node_modules/jest/bin/jest.js --runInBand) || exit 1
           done
