@@ -5,23 +5,21 @@
 ## Ramping Up
 
 Use the Node.js version pinned in `.nvmrc` (`nvm install`) and Yarn Classic
-1.22.22 for development. CI and release workflows use Node 24. Lerna 9 and Nx 22
-require modern Node; the published SDK's Node.js requirement remains unchanged.
+1.22.22 for development. CI and release workflows use Node 24. Lerna Lite
+provides the `lerna run` and `lerna publish` commands. The published SDK's
+Node.js requirement remains unchanged.
 
 Run `yarn install --frozen-lockfile` to install dependencies, link the Yarn
 workspaces, and build packages through the root `prepare` script. CI skips
-install scripts and runs `yarn build` explicitly. `lerna bootstrap` and the
-`useWorkspaces` setting were removed in newer Lerna versions.
+install scripts and runs `yarn build` explicitly.
 
 Run `yarn build`, `yarn lint`, and `yarn test` to validate changes. `yarn clean`
-removes generated package output; Yarn manages workspace dependency installation.
-CI builds and lints on Node 24, then runs each package's Jest suite directly on
-Node 14, 16, 22, and 24 to preserve SDK runtime coverage without invoking Lerna
-on unsupported Node versions.
+removes generated package output. CI builds and lints on Node 24, then runs
+each package's Jest suite directly on Node 14, 16, 22, and 24.
 
-Nx is pinned to a release that fixes both SDK-544 command injection and local
-socket permission findings. Keep its version within Lerna's supported Nx range
-when updating the tooling.
+Yarn links the private `tools/legacy-glob` workspace for tools that require
+the glob 7 API on Node 14 and 16. It delegates file matching to `fast-glob`.
+Lerna Lite only publishes workspaces under `packages/*`.
 
 ### PR Commit Title Conventions
 
