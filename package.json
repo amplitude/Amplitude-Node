@@ -47,6 +47,6 @@
     "**/jsdom/http-proxy-agent": "5.0.0",
     "**/micromatch": "4.0.8",
     "**/node-notifier/uuid": "11.1.1",
-    "**/pacote/tar": "8.1.7"
+    "**/pacote/tar": "8.1.9"
   }
 }
